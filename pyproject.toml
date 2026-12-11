@@ -1,0 +1,37 @@
+[project]
+name = "scenecraft"
+version = "0.1.0"
+description = "Scenecraft: demo video generator for software products"
+requires-python = ">=3.11"
+dependencies = [
+    "nicegui==4.1.0",
+    "pywebview==6.2.1",
+    "playwright",
+    "keyring",
+    "claude-agent-sdk",
+    "httpx",
+    "faster-whisper",
+    "imageio-ffmpeg",
+    "mcp",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+build = ["pyinstaller"]
+
+[project.scripts]
+scenecraft = "scenecraft.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["scenecraft*"]
+
+[tool.setuptools.package-data]
+"scenecraft.skills" = ["*/SKILL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["scenecraft/tests"]
